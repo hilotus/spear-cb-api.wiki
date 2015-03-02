@@ -18,19 +18,11 @@ options is a hash:
 
   2. use_test: Optional, default false. If set true, you can query, cannot modify(create, put, delete).
 
-  3. use_ssh: Optional, default true.
+  3. project: optional, default null.
 
-  4. hostname: optional, default 'api.careerbuilder.com'.
+  4. saving_api: optional, default false. If set true, it'll save api info, you can view the api info details on [http://ci.hilotus.com](http://ci.hilotus.com). At the same time, project must be set.
 
-  5. port: optional, default 443.
-
-  6. version: optional, default 'v2'.
-
-  7. project: optional, default null.
-
-  8. saving_api: optional, default false. If set true, it'll save api info, you can view the api info details on [http://ci.hilotus.com](http://ci.hilotus.com). At the same time, project must be set.
-
-  9. using_model: optional, default false, If set true, it'll encapsulate api response(hash) with a class.
+  5. using_model: optional, default false, If set true, it'll encapsulate api response(hash) with a class.
 
 ##Resources
 
