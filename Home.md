@@ -1,0 +1,202 @@
+## Table of Contents
+
+* [Configuration](#configuration)
+* [Resources](#resources)
+  * [User](#user)
+  * [Resume](#resume)
+  * [Job](#job)
+  * [Application](#application)
+  * [TalentNetwork](#talent_network)
+
+##Configuration
+```ruby
+Spear.config(options)
+```
+options is a hash:
+
+  1. dev_key: Required. This key decide your permissions, and you can follow [this link](http://developer.careerbuilder.com/) to apply a DeveloperKey.
+
+  2. use_test: Optional, default false. If set true, you can query, cannot modify(create, put, delete).
+
+  3. use_ssh: Optional, default true.
+
+  4. hostname: optional, default 'api.careerbuilder.com'.
+
+  5. port: optional, default 443.
+
+  6. version: optional, default 'v2'.
+
+  7. project: optional, default null.
+
+  8. saving_api: optional, default false. If set true, it'll save api info, you can view the api info details on [http://ci.hilotus.com](http://ci.hilotus.com). At the same time, project must be set.
+
+  9. using_model: optional, default false, If set true, it'll encapsulate api response(hash) with a class.
+
+##Resources
+
+Introduce of api resouece.
+
+###User
+  1. [check_existing](http://api.careerbuilder.com/UserInfo.aspx)
+
+  ```ruby
+  Spear.check_existing(email, password)
+  ```
+
+  2. [create_user](http://api.careerbuilder.com/UserInfo.aspx)
+
+  ```ruby
+  data is a hash:
+
+  # data exp:
+  {
+    FirstName: 'asdasdad',
+    LastName: 'asdasdad',
+    Email: 'ascacasc@sina.com.cn',
+    Password: 'Qwer1234!',
+    Phone: '+657777888999',
+    City: 'Singapore',
+    State: 'SG',
+    CountryCode: 'SG',
+    AllowNewsletterEmails: false,
+    HostSite: 'T3',
+    AllowPartnerEmails: false,
+    AllowEventEmails: false,
+    SendEmail: false,
+    Gender: 'U',
+    UserType: 'jobseeker',
+    Status: 'active',
+    Test: false
+  }
+
+  Spear.create_user(data)
+  ```
+
+  3. [retrieve_user](http://api.careerbuilder.com/UserInfo.aspx)
+  ```ruby
+  Spear.retrieve_user(user_external_id, password)
+  ```
+
+###Resume
+  1. [parse_file](http://api.careerbuilder.com/ResumeInfo.aspx)
+
+  ```ruby
+  Spear.parse_file(file)
+  ```
+
+  2. [create_resume](http://api.careerbuilder.com/ResumeInfo.aspx)
+
+  ```ruby
+  data is a hash.
+
+  # data exp:
+  {
+    ShowContactInfo: true,
+    Title: 'asasdasdasd',
+    ResumeText: 'albee009@gmail.com JobsCentral999',
+    Visibility: true,
+    CanRelocateNationally: false,
+    CanRelocateInternationally: false,
+    TotalYearsExperience: 1,
+    HostSite: 'T3',
+    DesiredJobTypes: 'ETFE',
+    CompanyExperiences: [],
+    Educations: [],
+    Languages: [],
+    CustomValues: []
+  }
+
+  Spear.create_resume(data)
+  ```
+
+  3. [edit_resume](http://api.careerbuilder.com/ResumeInfo.aspx)
+
+  ```ruby
+  data is a hash.
+
+  # data exp:
+  {
+    ShowContactInfo: true,
+    Title: 'asasdasdasd',
+    ResumeText: 'albee009@gmail.com JobsCentral999',
+    Visibility: true,
+    CanRelocateNationally: false,
+    CanRelocateInternationally: false,
+    TotalYearsExperience: 1,
+    HostSite: 'T3',
+    DesiredJobTypes: 'ETFE',
+    CompanyExperiences: [],
+    Educations: [],
+    Languages: [],
+    CustomValues: [],
+    ExternalID: 'asdasdsdaas'
+  }
+
+  Spear.create_resume(data)
+  ```
+
+  4. [own_all](http://api.careerbuilder.com/ResumeInfo.aspx)
+
+  ```ruby
+  Spear.own_all(user_external_id, host_site)
+  ```
+
+  5. [retrieve_resume](http://api.careerbuilder.com/ResumeInfo.aspx)
+
+  ```ruby
+  Spear.retrieve_resume(resume_external_id, user_external_id)
+  ```
+
+###Job
+  1. [search_job](http://api.careerbuilder.com/Search/jobsearch/jobsearchinfo.aspx)
+
+  ```ruby
+  Spear.search_job(params={})
+  ```
+
+  2. [retrieve_job](http://api.careerbuilder.com/JobInfo.aspx)
+
+  ```ruby
+  Spear.retrieve_job(job_id)
+  ```
+
+###Application
+  1. [history](http://api.careerbuilder.com/applicationHistoryInfo.aspx)
+
+  ```ruby
+  Spear.history(user_external_id)
+  ```
+
+  2. [create_application](http://api.careerbuilder.com/applicationpostinfo.aspx)
+
+  ```ruby
+  Spear.create_application(host_site, data={})
+  ```
+
+###TalentNetwork
+  1. [join_form_questions](http://api.careerbuilder.com/Talentnetwork.aspx#joinquestions)
+
+  ```ruby
+  Spear.join_form_questions(talent_network_did)
+  ```
+
+  2. [create_member](http://api.careerbuilder.com/Talentnetwork.aspx#membercreate)
+
+  ```ruby
+  data is a hash:
+
+  data exp:
+  {
+    TalentNetworkDID: 'YourTalentNetworkDID',
+    PreferredLanguage: 'USEnglish',
+    AcceptPrivacy: '',
+    AcceptTerms: '',
+    ResumeWordDoc: '',
+    JoinValues: [
+      {Key: 'MxDOTalentNetworkMemberInfo_EmailAddress', Value: 'some.email@example.com'},
+      {Key: 'JQ7I3CM6P9B09VCVD9YF', Value: 'AVAILABLENOW'}
+    ]
+  }
+
+  Spear.create_member(data={})
+  ```
