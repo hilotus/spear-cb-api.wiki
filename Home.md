@@ -182,8 +182,8 @@ Introduce of api resouece.
   {
     TalentNetworkDID: 'YourTalentNetworkDID',
     PreferredLanguage: 'USEnglish',
-    AcceptPrivacy: '',
-    AcceptTerms: '',
+    AcceptPrivacy: true,
+    AcceptTerms: false,
     ResumeWordDoc: '',
     JoinValues: [
       {Key: 'MxDOTalentNetworkMemberInfo_EmailAddress', Value: 'some.email@example.com'},
