@@ -162,6 +162,7 @@ Introduce of api resouece.
   2. [create_application](http://api.careerbuilder.com/applicationpostinfo.aspx)
 
   ```ruby
+  # HotSite and data[:JobDID] is required.
   Spear.create_application(host_site, data={})
   ```
 
