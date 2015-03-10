@@ -166,6 +166,20 @@ Introduce of api resouece.
   Spear.create_application(host_site, data={})
   ```
 
+  3. [application_blank](http://api.careerbuilder.com/ApplicationInfo.aspx)
+
+  ```ruby
+  # JobDID is required.
+  Spear.application_blank(job_did)
+  ```
+
+  4. [application_submit](http://api.careerbuilder.com/ApplicationInfo.aspx)
+
+  ```ruby
+  # JobDID is required.
+  Spear.application_submit(job_did, questions=[])
+  ```
+
 ###TalentNetwork
   1. [join_form_questions](http://api.careerbuilder.com/Talentnetwork.aspx#joinquestions)
 
