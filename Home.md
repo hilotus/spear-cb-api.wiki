@@ -69,6 +69,13 @@ Introduce of api resouece.
   Spear.retrieve_user(user_external_id, password)
   ```
 
+  4. [token_authenticate](http://api.careerbuilder.com/UserInfo.aspx)
+  ```ruby
+  # user_external_id is requitred
+  # Generate redirect url for login to cb with user_external_id
+  Spear.token_authenticate(user_external_id)
+  ```
+
 ###Resume
   1. [parse_file](http://api.careerbuilder.com/ResumeInfo.aspx)
 
@@ -180,6 +187,12 @@ Introduce of api resouece.
   Spear.application_submit(job_did, questions=[])
   ```
 
+  5. application_status
+  ```ruby
+  # ids: Application ids or JobId, if ids is jobId, email can't be blank.
+  Spear.application_status(ids, email=nil)
+  ```
+
 ###TalentNetwork
   1. [join_form_questions](http://api.careerbuilder.com/Talentnetwork.aspx#joinquestions)
 
@@ -200,8 +213,8 @@ Introduce of api resouece.
     AcceptTerms: false,
     ResumeWordDoc: '',
     JoinValues: [
-      {Key: 'MxDOTalentNetworkMemberInfo_EmailAddress', Value: 'some.email@example.com'},
-      {Key: 'JQ7I3CM6P9B09VCVD9YF', Value: 'AVAILABLENOW'}
+      {Key: 'xxx', Value: 'some.email@example.com'},
+      {Key: 'xxx', Value: 'AVAILABLENOW'}
     ]
   }
 
