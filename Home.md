@@ -184,7 +184,8 @@ Introduce of api resouece.
 
   ```ruby
   # JobDID is required.
-  Spear.application_submit(job_did, questions=[])
+  # When add `Test` field to `request body` or `request query`, `Test` will be equal with `test` parameter.
+  Spear.application_submit(job_did, questions=[], test=false)
   ```
 
   5. application_status
